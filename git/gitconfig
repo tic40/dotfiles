@@ -5,6 +5,7 @@
   br = branch
   bra = branch -a
   brc = branch --show-current
+  brcl = "!git branch | grep -v '^[*+]' | xargs -r git branch -D"
   brr = branch -r
   cm = commit -m
   cma = commit --amend
