@@ -25,6 +25,7 @@
   sw = switch
   up = pull
   upa = !ghq list | ghq get --update --parallel
+  wt = worktree
 [core]
   excludesfile = ~/.gitignore_global
   quotepath = false
