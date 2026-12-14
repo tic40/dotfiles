@@ -79,9 +79,6 @@ require("blink.cmp").setup({
 
 -- LSP
 do
-  vim.lsp.config("*", {
-    capabilities = require("blink.cmp").get_lsp_capabilities(),
-  })
   local global_ts = vim.fn.glob(vim.env.HOME .. "/Library/pnpm/global/*/*/node_modules/typescript/lib", false, true)[1]
   vim.lsp.config("ts_ls", {
     init_options = { tsserver = { fallbackPath = global_ts } },
