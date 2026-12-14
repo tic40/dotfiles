@@ -36,6 +36,10 @@ alias runtest="${REPO}/tic40/atcoder/scripts/runTest.sh"
 alias hd='herdr'
 
 alias repo="cd \$(ghq list -p | fzf)"
+wt() {
+  local dir
+  dir=$(git worktree list | fzf --height 40% --reverse | awk '{print $1}') && cd "$dir"
+}
 unset REPO GCCAC
 
 alias ghreview='gh pr list --search "review-requested:@me"'
