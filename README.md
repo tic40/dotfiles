@@ -5,7 +5,7 @@ Personal dotfiles for macOS development environment.
 ## Prerequisites
 
 - macOS
-- [Homebrew](https://brew.sh/)
+- [Homebrew](https://brew.sh/) and packages from [tic40/brewfiles](https://github.com/tic40/brewfiles)
 - Git
 
 ## What's included
@@ -28,7 +28,6 @@ Personal dotfiles for macOS development environment.
 ```bash
 git clone https://github.com/tic40/dotfiles ~/ghq/github.com/tic40/dotfiles
 cd ~/ghq/github.com/tic40/dotfiles
-make brew     # Install CLI tools and apps from Brewfile
 make install
 ```
 
@@ -36,7 +35,6 @@ make install
 
 ```bash
 make help     # Show all commands
-make brew     # Install Homebrew packages (Brewfile)
 make install  # Install all dotfiles
 make clean    # Remove installed symlinks
 ```

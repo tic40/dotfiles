@@ -8,7 +8,11 @@ eval "$(sheldon source)"
 
 # completion
 autoload -Uz compinit
-compinit
+# full security check only when the dump is older than 24h
+() {
+  local -a stale=(${ZDOTDIR:-$HOME}/.zcompdump(N.mh+24))
+  if (( $#stale )); then compinit; else compinit -C; fi
+}
 setopt auto_cd
 setopt auto_pushd
 zstyle ':completion:*' matcher-list 'm:{a-z}={A-Z}'
@@ -71,15 +75,15 @@ docker() {
   fi
 }
 
-# mise
-eval "$(mise activate zsh)"
-# atuin
-eval "$(atuin init zsh)"
 # for claude code
 export PATH="$HOME/.local/bin:$PATH"
 # pnpm global
 export PNPM_HOME="$HOME/Library/pnpm"
 export PATH="$PNPM_HOME/bin:$PATH"
+# mise (after the PATH additions above so mise-managed tools take precedence)
+eval "$(mise activate zsh)"
+# atuin
+eval "$(atuin init zsh)"
 # starship
 eval "$(starship init zsh)"
 # zoxide (must be after other prompt/chpwd hooks)

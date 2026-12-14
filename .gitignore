@@ -10,3 +10,4 @@ ssh/id_*
 
 # Claude Code org-synced skills (written into ~/.claude/skills -> this repo)
 claude/skills/synced/
+claude/skills/.trash/
