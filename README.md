@@ -51,7 +51,7 @@ make herdr     # ~/.config/herdr/config.toml
 make mise      # ~/.config/mise/
 make starship  # ~/.config/starship.toml
 make macos     # Apply macOS defaults (keyboard, Finder, Dock, battery %)
-make claude    # ~/.claude/{CLAUDE.md,settings.json,skills}, register trello MCP
+make claude    # ~/.claude/{CLAUDE.md,skills}, seed settings.json from template, register trello MCP
 ```
 
 ## Neovim plugins
@@ -84,4 +84,4 @@ Secrets are not committed to this repository. Machine-specific tokens go in
 ## Local overrides
 
 - `~/.zshrc.local` - Machine-specific shell config and secrets (sourced automatically)
-- `~/.claude/settings.local.json` - Local Claude Code settings
+- `~/.claude/settings.json` - Machine-local Claude Code settings. Seeded once from `claude/settings.template.json`, then left alone (herdr and Claude Code rewrite it, and it may hold work-specific `autoMode` config that must not be committed)

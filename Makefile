@@ -11,7 +11,7 @@ ghostty_LINKS  := ghostty/config:.config/ghostty/config
 herdr_LINKS    := herdr/config.toml:.config/herdr/config.toml
 mise_LINKS     := mise/config.toml:.config/mise/config.toml mise/default-gems:.default-gems
 starship_LINKS := starship/starship.toml:.config/starship.toml
-claude_LINKS   := claude/CLAUDE.md:.claude/CLAUDE.md claude/settings.json:.claude/settings.json claude/skills:.claude/skills
+claude_LINKS   := claude/CLAUDE.md:.claude/CLAUDE.md claude/skills:.claude/skills
 
 GROUPS := git zsh neovim ssh ghostty herdr mise starship claude
 ALL_LINKS := $(foreach g,$(GROUPS),$($(g)_LINKS))
@@ -65,6 +65,11 @@ starship: ## Install starship config
 
 claude: ## Install Claude Code config
 	$(call link_group,claude)
+	@if [ -L "$(HOME)/.claude/settings.json" ] || [ ! -e "$(HOME)/.claude/settings.json" ]; then \
+	  rm -f "$(HOME)/.claude/settings.json"; \
+	  cp "$(DOTFILES)/claude/settings.template.json" "$(HOME)/.claude/settings.json"; \
+	  echo "  copied settings.template.json -> ~/.claude/settings.json"; \
+	else echo "  kept existing ~/.claude/settings.json (template: claude/settings.template.json)"; fi
 	@echo "Registering user-scope MCP servers (tokens read from env at runtime)..."
 	@command -v claude >/dev/null 2>&1 && { \
 	  claude mcp remove -s user trello >/dev/null 2>&1 || true; \
