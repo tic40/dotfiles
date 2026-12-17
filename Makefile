@@ -7,6 +7,7 @@ git_LINKS      := git/gitconfig:.gitconfig git/gitignore_global:.gitignore_globa
 zsh_LINKS      := zsh/zshrc:.zshrc sheldon/plugins.toml:.config/sheldon/plugins.toml
 neovim_LINKS   := neovim:.config/nvim
 ssh_LINKS      := ssh/config:.ssh/config
+SSH_KEY        := $(HOME)/.ssh/github_tic40
 ghostty_LINKS  := ghostty/config:.config/ghostty/config
 herdr_LINKS    := herdr/config.toml:.config/herdr/config.toml
 mise_LINKS     := mise/config.toml:.config/mise/config.toml mise/default-gems:.default-gems
@@ -49,7 +50,16 @@ neovim: ## Install neovim config
 ssh: ## Install ssh config
 	@mkdir -p ~/.ssh && chmod 700 ~/.ssh
 	$(call link_group,ssh)
-	@echo "NOTE: Copy your SSH private key manually to ~/.ssh/github_tic40"
+	@if [ -f "$(SSH_KEY)" ]; then \
+	  echo "  $(SSH_KEY) exists, skipped key generation"; \
+	else \
+	  ssh-keygen -t ed25519 -C "$$(hostname -s)-$$(date +%Y%m)" -f "$(SSH_KEY)" && \
+	  if command -v gh >/dev/null 2>&1 && gh auth status >/dev/null 2>&1; then \
+	    gh ssh-key add "$(SSH_KEY).pub" --title "$$(hostname -s)"; \
+	  else \
+	    echo "  gh not ready. Register later: gh ssh-key add $(SSH_KEY).pub --title $$(hostname -s)"; \
+	  fi; \
+	fi
 
 ghostty: ## Install ghostty config
 	$(call link_group,ghostty)

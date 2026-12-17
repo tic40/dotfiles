@@ -69,12 +69,11 @@ Commit `nvim-pack-lock.json` after updating.
 
 ## SSH setup
 
-SSH private key is not included in this repository. Copy your key manually:
+Generate a new key per machine instead of copying one. `make ssh` creates
+`~/.ssh/github_tic40` if missing and registers it with `gh ssh-key add`
+(requires `gh auth login`; otherwise it prints the command to run later).
 
-```bash
-cp /path/to/your/key ~/.ssh/github_tic40
-chmod 600 ~/.ssh/github_tic40
-```
+When retiring a machine, delete its key at GitHub → Settings → SSH keys.
 
 ## Secrets setup
 
