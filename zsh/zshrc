@@ -39,7 +39,11 @@ alias gccace="${GCCAC} && ./a.out"
 alias runtest="${REPO}/tic40/atcoder/scripts/runTest.sh"
 alias hd='herdr'
 
-alias repo="cd \$(ghq list -p | fzf)"
+unalias repo 2>/dev/null
+repo() {
+  local dir
+  dir=$(ghq list -p | fzf --query "$*" --select-1 --exit-0) && [[ -n "$dir" ]] && cd "$dir"
+}
 wt() {
   local dir
   dir=$(git worktree list | fzf --height 40% --reverse | awk '{print $1}') && cd "$dir"
