@@ -3,6 +3,9 @@ typeset -U PATH path FPATH fpath
 # Homebrew (put brew paths before /usr/bin)
 [ -x /opt/homebrew/bin/brew ] && eval "$(/opt/homebrew/bin/brew shellenv)"
 
+# EDITOR=nvim makes nested shells default to vi mode
+bindkey -e
+
 # sheldon (adds plugin completions to fpath, so must be before compinit)
 eval "$(sheldon source)"
 
@@ -11,7 +14,7 @@ autoload -Uz compinit
 # full security check only when the dump is older than 24h
 () {
   local -a stale=(${ZDOTDIR:-$HOME}/.zcompdump(N.mh+24))
-  if (( $#stale )); then compinit; else compinit -C; fi
+  if (( $#stale )); then compinit && touch $stale; else compinit -C; fi
 }
 setopt auto_cd
 setopt auto_pushd
@@ -46,7 +49,7 @@ repo() {
 }
 wt() {
   local dir
-  dir=$(git worktree list | fzf --height 40% --reverse | awk '{print $1}') && cd "$dir"
+  dir=$(git worktree list | fzf --height 40% --reverse | sed -E 's/ +([0-9a-f]{7,}|\(bare\)).*$//') && [[ -n "$dir" ]] && cd "$dir"
 }
 unset REPO GCCAC
 
