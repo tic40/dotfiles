@@ -1,7 +1,6 @@
 {
   "permissions": {
     "allow": [
-      "Bash(pnpm run:*)",
       "Bash(pnpm test:*)",
       "Bash(git status:*)",
       "Bash(git diff:*)",
@@ -19,15 +18,17 @@
       "Read(**/.env.*)",
       "Read(~/.ssh/**)",
       "Read(~/.zshrc.local)",
-      "Read(~/.gitconfig.local)"
+      "Read(~/.gitconfig.local)",
+      "Read(~/.aws/**)",
+      "Read(~/.config/gh/hosts.yml)"
     ],
     "defaultMode": "auto"
   },
   "enabledPlugins": {
     "codex@openai-codex": true,
-    "superpowers@claude-plugins-official": true,
     "ruby-lsp@claude-plugins-official": true,
-    "claude-md-management@claude-plugins-official": true
+    "claude-md-management@claude-plugins-official": true,
+    "typescript-lsp@claude-plugins-official": true
   },
   "extraKnownMarketplaces": {
     "openai-codex": {
@@ -44,6 +45,5 @@
     "mode": "hold"
   },
   "skipWorkflowUsageWarning": true,
-  "theme": "dark",
-  "skipAutoPermissionPrompt": true
+  "theme": "dark"
 }
