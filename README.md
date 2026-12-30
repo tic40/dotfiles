@@ -21,7 +21,7 @@ Personal dotfiles for macOS development environment.
 | Mise | Runtime version manager |
 | Claude Code | AI assistant config |
 | SSH | GitHub SSH config |
-| macOS | System defaults (keyboard, Finder, Dock) |
+| macOS | System defaults (keyboard, trackpad, Finder, Dock) |
 
 ## Install
 
@@ -50,7 +50,7 @@ make ghostty   # ~/.config/ghostty/
 make herdr     # ~/.config/herdr/config.toml
 make mise      # ~/.config/mise/
 make starship  # ~/.config/starship.toml
-make macos     # Apply macOS defaults (keyboard, Finder, Dock, battery %)
+make macos     # Apply macOS defaults (keyboard, trackpad, Finder, Dock, battery %)
 make claude    # ~/.claude/{CLAUDE.md,skills}, seed settings.json from template, register trello MCP
 ```
 
