@@ -5,7 +5,7 @@
   br = branch
   bra = branch -a
   brc = branch --show-current
-  brcl = "!git branch | grep -v '^[*+]' | xargs -r git branch -D"
+  brcl = "!git branch | grep -vE '^[*+]|^ *(main|master|develop)$' | xargs -r git branch -D"
   brr = branch -r
   cm = commit -m
   cma = commit --amend
@@ -51,7 +51,6 @@
   followTags = true
 [fetch]
   prune = true
-  pruneTags = true
 [rebase]
   autoStash = true
   autoSquash = true
