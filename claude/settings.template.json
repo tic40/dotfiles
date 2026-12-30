@@ -45,5 +45,8 @@
     "mode": "hold"
   },
   "skipWorkflowUsageWarning": true,
-  "theme": "dark"
+  "theme": "dark",
+  "attribution": {
+    "commit": ""
+  }
 }
