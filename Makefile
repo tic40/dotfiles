@@ -81,11 +81,12 @@ claude: ## Install Claude Code config
 	  echo "  copied settings.template.json -> ~/.claude/settings.json"; \
 	else echo "  kept existing ~/.claude/settings.json (template: claude/settings.template.json)"; fi
 	@echo "Registering user-scope MCP servers (tokens read from env at runtime)..."
-	@command -v claude >/dev/null 2>&1 && { \
+	@if command -v claude >/dev/null 2>&1; then \
 	  claude mcp remove -s user trello >/dev/null 2>&1 || true; \
 	  claude mcp add-json -s user trello '{"type":"stdio","command":"pnpm","args":["dlx","@delorenj/mcp-server-trello"],"env":{"TRELLO_API_KEY":"$${TRELLO_API_KEY}","TRELLO_TOKEN":"$${TRELLO_TOKEN}"}}' && \
-	  echo "  trello registered (set TRELLO_API_KEY / TRELLO_TOKEN in ~/.zshrc.local)"; \
-	} || echo "  claude CLI not found, skipped MCP registration"
+	  echo "  trello registered (set TRELLO_API_KEY / TRELLO_TOKEN in ~/.zshrc.local)" || \
+	  { echo "  trello MCP registration failed" >&2; exit 1; }; \
+	else echo "  claude CLI not found, skipped MCP registration"; fi
 
 macos: ## Apply macOS defaults (not included in all)
 	@bash $(DOTFILES)/macos/defaults.sh
