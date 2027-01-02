@@ -15,6 +15,6 @@
 ## Environment
 
 - Repositories managed with ghq (`~/ghq/github.com/owner/repo`; find with `ghq list -p`)
-- Runtimes and tools managed by mise (node / ruby / pnpm / uv, all `latest`)
+- Runtimes and tools managed by mise (node `lts`; ruby / pnpm / uv `latest`)
 - Node projects use pnpm
 - If a repo contains AGENTS.md, read it alongside CLAUDE.md

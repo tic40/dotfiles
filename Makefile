@@ -10,7 +10,7 @@ ssh_LINKS      := ssh/config:.ssh/config
 SSH_KEY        := $(HOME)/.ssh/github_tic40
 ghostty_LINKS  := ghostty/config:.config/ghostty/config
 herdr_LINKS    := herdr/config.toml:.config/herdr/config.toml
-mise_LINKS     := mise/config.toml:.config/mise/config.toml mise/default-gems:.default-gems
+mise_LINKS     := mise/config.toml:.config/mise/config.toml
 starship_LINKS := starship/starship.toml:.config/starship.toml
 claude_LINKS   := claude/CLAUDE.md:.claude/CLAUDE.md claude/skills:.claude/skills
 

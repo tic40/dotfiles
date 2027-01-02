@@ -2,7 +2,7 @@
 idiomatic_version_file_enable_tools = ["node", "ruby"]
 
 [tools]
-node = "latest"
+node = "lts"
 pnpm = "latest"
-ruby = "latest"
+ruby = { version = "latest", postinstall = "gem install ruby-lsp" }
 uv = "latest"
