@@ -84,7 +84,7 @@ do
     init_options = { tsserver = { fallbackPath = global_ts } },
   })
   vim.lsp.config("clangd", {
-    cmd = { "clangd", "--query-driver=/usr/local/bin/g++*,/opt/homebrew/bin/g++*" },
+    cmd = { "clangd", "--query-driver=" .. vim.env.HOME .. "/.local/bin/g++,/opt/homebrew/bin/g++*" },
   })
   vim.lsp.enable({ "ruby_lsp", "ts_ls", "clangd" })
 end
