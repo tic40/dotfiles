@@ -3,7 +3,7 @@
 DOTFILES := $(CURDIR)
 
 # <repo path>:<path under $HOME>
-git_LINKS      := git/gitconfig:.gitconfig git/gitignore_global:.gitignore_global git/hooks:.config/git/hooks
+git_LINKS      := git/gitconfig:.gitconfig git/gitignore_global:.gitignore_global
 zsh_LINKS      := zsh/zshrc:.zshrc sheldon/plugins.toml:.config/sheldon/plugins.toml
 neovim_LINKS   := neovim:.config/nvim
 ssh_LINKS      := ssh/config:.ssh/config

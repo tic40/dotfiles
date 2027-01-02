@@ -31,9 +31,12 @@
   quotepath = false
   editor = nvim
   whitespace = cr-at-eol
-  hooksPath = ~/.config/git/hooks
   fsmonitor = true
   untrackedCache = true
+# Config-based hook (Git 2.54+): also runs in repos that set their own core.hooksPath (e.g. husky)
+[hook "gitleaks"]
+  event = pre-commit
+  command = "command -v gitleaks >/dev/null 2>&1 || { echo 'warning: gitleaks not found; skipping secret scan' >&2; exit 0; }; gitleaks git --pre-commit --staged --redact --no-banner --log-level warn --verbose || { echo 'gitleaks: secrets detected. Fix them, or bypass with git commit --no-verify' >&2; exit 1; }"
 [init]
   defaultBranch = main
 [column]

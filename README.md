@@ -6,13 +6,13 @@ Personal dotfiles for macOS development environment.
 
 - macOS
 - [Homebrew](https://brew.sh/) and packages from [tic40/brewfiles](https://github.com/tic40/brewfiles)
-- Git
+- Git 2.54+ (config-based hooks)
 
 ## What's included
 
 | Tool | Description |
 |------|-------------|
-| Git | Version control config, aliases and global hooks (gitleaks secret scan) |
+| Git | Version control config, aliases and global gitleaks pre-commit hook |
 | Zsh | Shell config with sheldon plugins |
 | Neovim | Editor with built-in `vim.pack`, Treesitter, blink.cmp and fzf-lua |
 | Ghostty | Terminal emulator |
@@ -42,7 +42,7 @@ make clean    # Remove installed symlinks
 ## Individual install
 
 ```bash
-make git       # ~/.gitconfig, ~/.gitignore_global, ~/.config/git/hooks (gitleaks pre-commit)
+make git       # ~/.gitconfig, ~/.gitignore_global
 make zsh       # ~/.zshrc, ~/.config/sheldon/plugins.toml
 make neovim    # ~/.config/nvim/
 make ssh       # ~/.ssh/config
