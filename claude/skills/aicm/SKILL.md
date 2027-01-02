@@ -1,6 +1,6 @@
 ---
 name: aicm
-description: Generate a one-line `<type>: <English message>` commit message from currently staged changes and commit. Replaces the `git aicm` shell alias (which used metered `claude -p`) by running inside Claude Code instead. Use when the user invokes /aicm, or asks to "stage からコミット", "コミットメッセージを生成してコミット", "generate a commit message and commit", or similar after staging changes with `git add`.
+description: 'Generate a one-line `<type>: <English message>` commit message from currently staged changes and commit. Replaces the `git aicm` shell alias (which used metered `claude -p`) by running inside Claude Code instead. Use when the user invokes /aicm, or asks to "stage からコミット", "コミットメッセージを生成してコミット", "generate a commit message and commit", or similar after staging changes with `git add`.'
 ---
 
 # aicm

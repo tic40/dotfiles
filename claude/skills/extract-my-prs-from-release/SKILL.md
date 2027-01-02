@@ -6,7 +6,7 @@ arguments:
     description: リリースPRの番号またはURL（必須）
     required: true
   - name: username
-    description: 抽出対象のGitHubユーザー名（デフォルト: @me）
+    description: '抽出対象のGitHubユーザー名（デフォルト: @me）'
     required: false
 ---
 
@@ -18,9 +18,10 @@ arguments:
 
 1. PR情報を取得:
    - PR番号の場合: `gh pr view {pr_number} --json body`
-   - URLの場合: URLからPR番号を抽出して同様に取得
+   - URLの場合: URLをそのまま渡す `gh pr view {url} --json body`（別リポジトリのPRでも正しく取得できる）
 
 2. bodyから指定ユーザー（デフォルト: 実行者自身）のPRを抽出:
+   - `@me` の場合は `gh api user --jq .login` で実際のユーザー名に解決する
    - パターン: `[タイトル](URL) by @{username}`
 
 3. 結果を以下の形式で出力（ターミナルでリンクが有効になるようURLは生のまま表示）:
@@ -36,4 +37,3 @@ arguments:
 - 第1引数（PR番号またはURL）は必須
 - 第2引数がない場合は `@me`（実行者自身）として扱う
 - PRが0件の場合は「該当ユーザーのPRはありません」と表示
-- URLからPR番号を抽出する際は末尾の数字部分を使用
